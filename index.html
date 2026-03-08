@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Information - Developed by Mahmudul Hasan</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f2f5; margin: 20px; }
+        .form-container { background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); max-width: 900px; margin: auto; }
+        .form-header { background: #007bff; color: white; padding: 10px; border-radius: 5px 5px 0 0; margin: -20px -20px 20px -20px; display: flex; justify-content: space-between; align-items: center; }
+        .developer-tag { font-size: 12px; font-style: italic; background: rgba(255,255,255,0.2); padding: 5px 10px; border-radius: 15px; }
+        .row { display: flex; flex-wrap: wrap; margin-bottom: 15px; }
+        .col { flex: 33.33%; padding: 5px; box-sizing: border-box; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 13px; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-save { background: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; float: right; margin-top: 10px; }
+        .bangla-field { border: 1px solid #007bff; background-color: #f9f9ff; }
+        .required-one { color: #d9534f; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2 style="margin: 0; font-size: 18px;">Personal Details</h2>
+        <span class="developer-tag">Developed by Mahmudul Hasan</span>
+    </div>
+
+    <form id="employeeForm">
+        <div class="row">
+            <div class="col">
+                <label>First Name* (English)</label>
+                <input type="text" pattern="[A-Za-z ]+" title="Please use English only" placeholder="Enter First Name" required>
+            </div>
+            <div class="col">
+                <label>Last Name* (English)</label>
+                <input type="text" pattern="[A-Za-z ]+" title="Please use English only" placeholder="Enter Last Name" required>
+            </div>
+            <div class="col">
+                <label style="color: #d9534f;">Full Name (Bangla)*</label>
+                <input type="text" class="bangla-field" 
+                       pattern="[\u0980-\u09FF\s]+" 
+                       title="অনুগ্রহ করে শুধু বাংলায় লিখুন" 
+                       placeholder="পূর্ণ নাম বাংলায় লিখুন" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>Father's Name (English)</label>
+                <input type="text" pattern="[A-Za-z ]+" placeholder="Father's Name">
+            </div>
+            <div class="col">
+                <label style="color: #d9534f;">Father's Name (Bangla)*</label>
+                <input type="text" class="bangla-field" 
+                       pattern="[\u0980-\u09FF\s]+" 
+                       title="অনুগ্রহ করে শুধু বাংলায় লিখুন" 
+                       placeholder="পিতার নাম বাংলায় লিখুন" required>
+            </div>
+            <div class="col">
+                <label>Employee ID*</label>
+                <input type="text" placeholder="Enter ID" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <label>NID Number <span class="required-one">(Required if no Birth Cert)</span></label>
+                <input type="text" id="nid" pattern="[0-9]+" title="Only numbers allowed" placeholder="Enter NID Number">
+            </div>
+            <div class="col">
+                <label>Birth Certificate <span class="required-one">(Required if no NID)</span></label>
+                <input type="text" id="birth_cert" pattern="[0-9]+" title="Only numbers allowed" placeholder="Enter Birth Certificate Number">
+            </div>
+            <div class="col">
+                </div>
+        </div>
+
+        <button type="submit" class="btn-save">Save Information</button>
+        <div style="clear: both;"></div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('employeeForm').addEventListener('submit', function(event) {
+        var nid = document.getElementById('nid').value;
+        var birthCert = document.getElementById('birth_cert').value;
+
+        // চেক করা হচ্ছে অন্তত একটি ঘর পূরণ করা হয়েছে কি না
+        if (!nid && !birthCert) {
+            alert("দুঃখিত! NID অথবা Birth Certificate-এর মধ্যে যেকোনো একটি অবশ্যই দিতে হবে।");
+            event.preventDefault(); // ফর্ম সাবমিট বন্ধ করবে
+        }
+    });
+</script>
+
+</body>
+</html>
